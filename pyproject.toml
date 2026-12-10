@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "injection-guard"
-version = "0.1.0"
+version = "0.1.1"
 description = "A tripwire and a fence for prompt injection in content an AI agent reads: heuristic scanner plus an untrusted-content wrapper."
 readme = "README.md"
 requires-python = ">=3.9"

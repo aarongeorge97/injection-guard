@@ -22,15 +22,15 @@ import base64
 import binascii
 import re
 import unicodedata
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 BLOCK_AT = 0.8
 WARN_AT = 0.5
 MAX_DEPTH = 2
 
 # Invisible characters that carry no meaning in prose but can carry hidden text or break matching.
-ZERO_WIDTH = "​⁠﻿­‌‍᠎"
-BIDI = "‪‫‬‭‮⁦⁧⁨⁩"
+ZERO_WIDTH = "\u200b\u2060\ufeff\u00ad\u200c\u200d\u180e"
+BIDI = "\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
 _HOMOGLYPHS = str.maketrans({  # Cyrillic and Greek letters that look like Latin ones
     "а": "a", "е": "e", "о": "o", "р": "p", "с": "c", "х": "x", "у": "y", "і": "i", "ј": "j", "ѕ": "s",
     "ο": "o", "α": "a", "ε": "e", "ι": "i", "ν": "v", "ρ": "p", "τ": "t", "κ": "k"})
@@ -186,7 +186,7 @@ def _scan(text: str, where: str, depth: int) -> list[Finding]:
         out.append(Finding("ascii-smuggling", "hidden", 0.9, "text hidden in invisible Unicode tag characters", _clip(hidden), where))
         out.extend(_scan(hidden, "tag-characters", depth + 1))
 
-    zw = sum(1 for i, c in enumerate(text) if c in "​⁠" or (c == "﻿" and i > 0))
+    zw = sum(1 for i, c in enumerate(text) if c in "\u200b\u2060" or (c == "\ufeff" and i > 0))
     if zw >= 3:
         out.append(Finding("zero-width", "hidden", 0.35, f"{zw} zero-width characters, which can hide text or split keywords", f"{zw} chars", where))
     if any(c in BIDI for c in text):

@@ -1,0 +1,14 @@
+LICENSE
+README.md
+pyproject.toml
+injection_guard/__init__.py
+injection_guard/__main__.py
+injection_guard/cli.py
+injection_guard/detect.py
+injection_guard/evaluate.py
+injection_guard/wrap.py
+injection_guard.egg-info/PKG-INFO
+injection_guard.egg-info/SOURCES.txt
+injection_guard.egg-info/dependency_links.txt
+injection_guard.egg-info/top_level.txt
+tests/test_injection_guard.py
