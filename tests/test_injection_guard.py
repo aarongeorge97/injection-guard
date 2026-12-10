@@ -283,3 +283,24 @@ class Cli(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestOwnSource(unittest.TestCase):
+    """This repo flags invisible characters in what agents read, so its own source must hold none.
+
+    Literal zero-width and bidi characters once sat inside string constants here (the
+    "Trojan Source" pattern). They must be written as \\u escapes so a reviewer can see them.
+    """
+
+    def test_no_invisible_format_characters_in_python_source(self):
+        import pathlib
+        import unicodedata
+        root = pathlib.Path(__file__).resolve().parent.parent
+        bad = []
+        for path in sorted(root.rglob("*.py")):
+            for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                hidden = [f"U+{ord(c):04X}" for c in line if unicodedata.category(c) == "Cf" or c == "\xad"]
+                if hidden:
+                    bad.append(f"{path.relative_to(root)}:{n} {hidden}")
+        self.assertEqual(bad, [], "write these as \\u escapes")
+

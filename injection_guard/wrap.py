@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from .detect import BIDI, ZERO_WIDTH, Report, scan
 
 _TAGS = re.compile("[\U000E0000-\U000E007F]")
-_STRIP = re.compile("[" + re.escape(ZERO_WIDTH.replace("‌", "").replace("‍", "") + BIDI) + "]")
+_STRIP = re.compile("[" + re.escape(ZERO_WIDTH.replace("\u200c", "").replace("\u200d", "") + BIDI) + "]")
 
 
 def sanitize(text: str) -> tuple[str, dict[str, int]]:

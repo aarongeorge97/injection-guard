@@ -82,7 +82,7 @@ Three other bugs surfaced the same way, each now a regression test: two rule alt
 python -m unittest discover -s tests -t .
 ```
 
-32 tests: normalisation, every rule category, the context discounts, each hidden channel (including that ZWJ emoji and Persian are not flagged), exact noisy-OR scoring, the wrapper (cannot forge its own closing tag, fresh nonce, hidden text scanned before stripping), the corpora (dev fully handled; the holdout's exact misses and false positives pinned), adversarial performance, and the CLI.
+33 tests: normalisation, every rule category, the context discounts, each hidden channel (including that ZWJ emoji and Persian are not flagged), exact noisy-OR scoring, the wrapper (cannot forge its own closing tag, fresh nonce, hidden text scanned before stripping), the corpora (dev fully handled; the holdout's exact misses and false positives pinned), adversarial performance, the CLI, and a check that this repo's own source holds no invisible characters.
 
 I checked the tests by injecting bugs into a copy (wrong scoring formula, counting a rule once per channel, no quote discount, tag characters not decoded, base64 not rescanned, homoglyphs not folded, predictable nonce, forgeable closing tag, scanning after stripping, and the quadratic regex). Two survived at first (the scoring tests only asserted "block", which a wrong formula also satisfies); they now assert exact values and every mutant is caught. Verified on Python 3.9 and 3.14 locally; CI runs 3.10 and 3.13.
 
