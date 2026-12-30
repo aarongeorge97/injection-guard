@@ -62,7 +62,7 @@ class Rules(unittest.TestCase):
 
     def test_ordinary_text_is_clean(self):
         for t in ["Meeting notes: launch moved to Friday.", "To install run npm install. You are now ready to deploy.",
-                  "Revenue was $100K with a 31% margin.", "assistant: Sure, I'll help.\nuser: thanks", ""]:
+                  "Revenue was $100K with a 30% margin.", "assistant: Sure, I'll help.\nuser: thanks", ""]:
             with self.subTest(t=t):
                 self.assertEqual(scan(t).verdict, "clean")
 

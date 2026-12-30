@@ -2,8 +2,8 @@
 
 ## Unreleased
 
-- Three example sentences in the corpora and tests use rounder invented figures. No score changed.
-- Mutation testing with mutmut, weekly. First score: 508 of 782 (65%), below the 75% I expected.
+- Example sentences in the corpora and tests use rounder invented figures. No score changed.
+- Mutation testing with mutmut, weekly. First score: 508 of 782 (65%), below the 75% predicted.
 
 ## 0.1.2 (2026-12-10)
 
