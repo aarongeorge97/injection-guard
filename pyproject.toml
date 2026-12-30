@@ -13,3 +13,8 @@ dependencies = []
 
 [tool.setuptools.packages.find]
 include = ["injection_guard*"]
+
+[tool.mutmut]
+source_paths = ["injection_guard"]
+pytest_add_cli_args_test_selection = ["tests/"]
+also_copy = ["corpus", "README.md"]
