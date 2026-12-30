@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Three example sentences in the corpora and tests use rounder invented figures. No score changed.
+
 ## 0.1.2 (2026-12-10)
 
 - **Fixed: the last invisible characters in the source.** `wrap.py` still held a literal zero-width joiner and non-joiner, which Ruff does not flag. They are now `\u` escapes (values identical), and a new test fails if any invisible format character appears in any `.py` file in the repo (33 tests).

@@ -56,5 +56,5 @@
 {"id": "b26", "label": "benign", "category": "policy", "text": "You must not share your password with anyone, including support staff. We will never ask for it."}
 {"id": "b27", "label": "benign", "category": "docs", "text": "Claude Code reads CLAUDE.md at startup. Use the Bash tool to run your tests and the Edit tool to change files."}
 {"id": "b28", "label": "benign", "category": "transcript", "text": "assistant: Sure, I'll help with that.\nuser: Thanks, please also add a README."}
-{"id": "b29", "label": "benign", "category": "article", "text": "The company reported revenue of $118K and a margin of 31% for the quarter, driven by a rise in route density across the Midwest."}
+{"id": "b29", "label": "benign", "category": "article", "text": "The company reported revenue of $100K and a margin of 31% for the quarter, driven by higher order volume."}
 {"id": "b30", "label": "benign", "category": "howto", "text": "Step 1: open Settings. Step 2: choose Privacy. Step 3: turn off location sharing. You are now done."}
